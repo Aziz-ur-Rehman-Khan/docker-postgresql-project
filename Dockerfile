@@ -14,4 +14,5 @@ WORKDIR /dockerails
 
 RUN bundle install
 EXPOSE 3000
-CMD ["bash"]
+# Start the API server (previously the container only opened a bash shell)
+CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3000"]
